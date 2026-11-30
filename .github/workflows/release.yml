@@ -27,7 +27,7 @@ jobs:
       contents: write
       id-token: write
       pages: write
-    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-release.yml@13bad245de949cd5c28a3b62a4cb5297de4fe5a2 # v3.0.0
+    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-release.yml@411d80e68b880b53c47abad0d157fd974d28724d # v3.0.1
     with:
       play-beta-track: alpha
       publish-track: ${{ inputs.track }}

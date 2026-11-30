@@ -6,11 +6,11 @@ void main() {
   test('w przeglądarce link prowadzi do tej samej strony z kodem pokoju', () {
     final link = buildJoinLink(
       'ABC123',
-      base: Uri.parse('https://silvernetgroupsggw.github.io/bingo_sggw/'),
+      base: Uri.parse('https://silvernetgroupsggw.github.io/Bingownia/'),
       isWeb: true,
     );
 
-    expect(link, 'https://silvernetgroupsggw.github.io/bingo_sggw/?room=ABC123');
+    expect(link, 'https://silvernetgroupsggw.github.io/Bingownia/?room=ABC123');
   });
 
   test('link w przeglądarce zastępuje stary kod i fragment', () {

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-const _publicUrl = 'https://silvernetgroupsggw.github.io/bingo_sggw/';
+const _publicUrl = 'https://silvernetgroupsggw.github.io/Bingownia/';
 
 String buildJoinLink(String roomId, {Uri? base, bool? isWeb}) {
   final origin = (isWeb ?? kIsWeb) ? (base ?? Uri.base) : Uri.parse(_publicUrl);

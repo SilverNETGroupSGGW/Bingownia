@@ -27,14 +27,20 @@ jobs:
       contents: write
       id-token: write
       pages: write
-    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-release.yml@3b35a9015317b135fca144bf4f5432f9b0cb960d # main
+    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-release.yml@439f7140e4339b0fc867704f0500c30dc5deaccb # v3.0.0
     with:
       play-beta-track: alpha
       publish-track: ${{ inputs.track }}
       publish-platforms: ${{ inputs.platforms }}
       environment: release
+      web-hosting: pages
     secrets:
       ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      # Compiled into the app with --dart-define (mise.toml), so readable in it.
+      BUILD_ENV: |
+        TURN_SERVER=${{ secrets.TURN_SERVER }}
+        TURN_USERNAME=${{ secrets.TURN_USERNAME }}
+        TURN_PASSWORD=${{ secrets.TURN_PASSWORD }}

@@ -1,0 +1,18 @@
+name: Deploy the web app
+
+# Release runs deploy the web app themselves; run this by hand to redeploy.
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  web-hosting:
+    permissions:
+      contents: read # read the releases and their web builds
+      pages: write # publish the site
+      id-token: write # the Pages deployment or the Firebase sign-in (OIDC)
+    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-web-hosting.yml@439f7140e4339b0fc867704f0500c30dc5deaccb # v3.0.0
+    with:
+      hosting: pages

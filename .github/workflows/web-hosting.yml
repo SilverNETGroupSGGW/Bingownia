@@ -13,6 +13,6 @@ jobs:
       contents: read # read the releases and their web builds
       pages: write # publish the site
       id-token: write # the Pages deployment or the Firebase sign-in (OIDC)
-    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-web-hosting.yml@13bad245de949cd5c28a3b62a4cb5297de4fe5a2 # v3.0.0
+    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-web-hosting.yml@411d80e68b880b53c47abad0d157fd974d28724d # v3.0.1
     with:
       hosting: pages

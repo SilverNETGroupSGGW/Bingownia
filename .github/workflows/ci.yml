@@ -16,4 +16,4 @@ jobs:
   ci:
     permissions:
       contents: read
-    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-ci.yml@3b35a9015317b135fca144bf4f5432f9b0cb960d # main
+    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-ci.yml@13bad245de949cd5c28a3b62a4cb5297de4fe5a2 # v3.0.0

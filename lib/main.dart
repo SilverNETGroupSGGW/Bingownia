@@ -49,7 +49,10 @@ class _BingoSGGWState extends State<BingoSGGW> {
       title: 'Bingownia',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF1F6B4C),
+          primary: const Color(0xFF1F6B4C),
+        ),
         useMaterial3: true,
       ),
       home: const HomeScreen(),

@@ -120,7 +120,11 @@ class _JoinedRoomScreenState extends State<JoinedRoomScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(Icons.wifi, size: 64, color: Colors.deepPurple),
+              Icon(
+                Icons.wifi,
+                size: 64,
+                color: Theme.of(context).colorScheme.primary,
+              ),
               const SizedBox(height: 16),
               Text(
                 'Dołączasz do pokoju ${widget.roomId}',

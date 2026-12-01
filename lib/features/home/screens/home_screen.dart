@@ -3,6 +3,10 @@ import 'package:bingo_sggw/features/board_creation/screens/board_creation_screen
 import 'package:bingo_sggw/features/board_creation/screens/saved_boards_screen.dart';
 import 'package:bingo_sggw/features/multiplayer/screens/joined_room_screen.dart';
 import 'package:bingo_sggw/features/multiplayer/screens/scan_qr_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+const _privacyPolicyUrl =
+    'https://github.com/SilverNETGroupSGGW/Bingownia/blob/main/PRIVACY.md';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -59,6 +63,24 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (context) => JoinedRoomScreen(roomId: roomId),
       ),
     );
+  }
+
+  Future<void> _openPrivacyPolicy() async {
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri.parse(_privacyPolicyUrl),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      opened = false;
+    }
+
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Nie udało się otworzyć strony')),
+      );
+    }
   }
 
   @override
@@ -133,6 +155,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       style: OutlinedButton.styleFrom(
                         minimumSize: const Size.fromHeight(52),
                       ),
+                    ),
+                    const SizedBox(height: 24),
+                    TextButton(
+                      onPressed: _openPrivacyPolicy,
+                      child: const Text('Polityka prywatności'),
                     ),
                   ],
                 ),
